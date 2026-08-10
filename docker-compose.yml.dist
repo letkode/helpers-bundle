@@ -1,6 +1,6 @@
 services:
     php:
-        container_name: lka-package-helpers
+        container_name: lka-package-helpers-bundle
         image: lka-php-package:8.4
         build:
             context: ./docker/
