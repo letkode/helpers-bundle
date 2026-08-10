@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\Validation;
 
-use DateTime;
-use DateTimeInterface;
 use Letkode\HelpersBundle\Contract\ValidatorHelperInterface;
 
 /**
@@ -20,10 +18,10 @@ final readonly class CompareDateHelper implements ValidatorHelperInterface
     }
 
     /**
-     * @param string|DateTimeInterface $value The date to compare
+     * @param string|\DateTimeInterface $value The date to compare
      * @param array{
-     *     start?: string|DateTimeInterface,
-     *     end?: string|DateTimeInterface
+     *     start?: string|\DateTimeInterface,
+     *     end?: string|\DateTimeInterface
      * } $parameters
      */
     public function handle(mixed $value, array $parameters = []): bool
@@ -42,19 +40,19 @@ final readonly class CompareDateHelper implements ValidatorHelperInterface
         };
     }
 
-    private function parseDate(mixed $date): DateTimeInterface|null
+    private function parseDate(mixed $date): \DateTimeInterface|null
     {
-        if ($date instanceof DateTimeInterface) {
+        if ($date instanceof \DateTimeInterface) {
             return $date;
         }
         if (\is_string($date)) {
-            return DateTime::createFromFormat($this->format, $date) ?: null;
+            return \DateTime::createFromFormat($this->format, $date) ?: null;
         }
 
         return null;
     }
 
-    private function compare(DateTimeInterface $date, mixed $target, string $operator): bool
+    private function compare(\DateTimeInterface $date, mixed $target, string $operator): bool
     {
         $targetDate = $this->parseDate($target);
         if (!$targetDate) {

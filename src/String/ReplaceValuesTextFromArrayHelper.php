@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\String;
 
-use InvalidArgumentException;
 use Letkode\HelpersBundle\Contract\StringHelperInterface;
 
 /**
@@ -28,11 +27,11 @@ final readonly class ReplaceValuesTextFromArrayHelper implements StringHelperInt
     /**
      * @param array{values?: array<string, mixed>} $parameters
      *
-     * @throws InvalidArgumentException when the "values" key is absent
+     * @throws \InvalidArgumentException when the "values" key is absent
      */
     public function handle(string $string, array $parameters = []): string
     {
-        $values = $parameters['values'] ?? throw new InvalidArgumentException('Missing required "values" key in $parameters.');
+        $values = $parameters['values'] ?? throw new \InvalidArgumentException('Missing required "values" key in $parameters.');
 
         if ([] === $values) {
             return $string;

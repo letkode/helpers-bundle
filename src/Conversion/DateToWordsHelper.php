@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Letkode\HelpersBundle\Conversion;
 
 use Carbon\Carbon;
-use DateTimeInterface;
 use Letkode\HelpersBundle\Contract\ConverterHelperInterface;
 
 /**
@@ -19,8 +18,8 @@ final readonly class DateToWordsHelper implements ConverterHelperInterface
     }
 
     /**
-     * @param string|DateTimeInterface|null $value      The date to convert
-     * @param array<string, mixed>          $parameters unused
+     * @param string|\DateTimeInterface|null $value      The date to convert
+     * @param array<string, mixed>           $parameters unused
      */
     public function handle(mixed $value, array $parameters = []): string
     {

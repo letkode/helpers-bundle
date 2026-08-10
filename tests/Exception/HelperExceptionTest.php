@@ -9,14 +9,13 @@ use Letkode\HelpersBundle\Exception\InvalidConfigurationException;
 use Letkode\HelpersBundle\Exception\InvalidInputException;
 use Letkode\HelpersBundle\Exception\MissingParameterException;
 use PHPUnit\Framework\TestCase;
-use RuntimeException;
 
 final class HelperExceptionTest extends TestCase
 {
     public function testHelperExceptionExtendsRuntimeException(): void
     {
         $e = MissingParameterException::forKey('foo');
-        self::assertInstanceOf(RuntimeException::class, $e);
+        self::assertInstanceOf(\RuntimeException::class, $e);
         self::assertInstanceOf(HelperException::class, $e);
     }
 

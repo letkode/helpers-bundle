@@ -4,9 +4,7 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\Exception;
 
-use RuntimeException;
-
-abstract class HelperException extends RuntimeException
+abstract class HelperException extends \RuntimeException
 {
     /**
      * @param array<string, mixed> $translationParams

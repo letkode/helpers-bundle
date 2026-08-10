@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Letkode\HelpersBundle\Conversion;
 
 use Letkode\HelpersBundle\Contract\ConverterHelperInterface;
-use NumberFormatter;
 
 /**
  * Converts a number to its word representation.
@@ -27,7 +26,7 @@ final readonly class NumberToWordsHelper implements ConverterHelperInterface
             return '';
         }
 
-        $formatter = new NumberFormatter($this->locale, NumberFormatter::SPELLOUT);
+        $formatter = new \NumberFormatter($this->locale, \NumberFormatter::SPELLOUT);
         $words = $formatter->format($value);
 
         if (false === $words) {

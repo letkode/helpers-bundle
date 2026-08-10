@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Letkode\HelpersBundle\Conversion;
 
 use DateTime;
-use DateTimeInterface;
 use Letkode\HelpersBundle\Contract\ConverterHelperInterface;
 
 /**
@@ -21,22 +20,22 @@ final readonly class DateRangeHelper implements ConverterHelperInterface
     }
 
     /**
-     * @param string|DateTimeInterface $value      The start date
-     * @param array<string, mixed>     $parameters unused
+     * @param string|\DateTimeInterface $value      The start date
+     * @param array<string, mixed>      $parameters unused
      *
-     * @return array<DateTimeInterface>
+     * @return array<\DateTimeInterface>
      */
     public function handle(mixed $value, array $parameters = []): array
     {
-        $date = $value instanceof DateTimeInterface
-            ? new DateTime($value->format($this->format))
-            : new DateTime((string) $value);
+        $date = $value instanceof \DateTimeInterface
+            ? new \DateTime($value->format($this->format))
+            : new \DateTime((string) $value);
 
-        $range = [new DateTime($date->format($this->format))];
+        $range = [new \DateTime($date->format($this->format))];
 
         for ($i = 1; $i < $this->quantityInterval; ++$i) {
             $date->modify(\sprintf('+%d %s', 1, $this->typeInterval));
-            $range[] = new DateTime($date->format($this->format));
+            $range[] = new \DateTime($date->format($this->format));
         }
 
         return $range;

@@ -1,7 +1,7 @@
 services:
     php:
-        container_name: lka-package-helpers-bundle
-        image: lka-php-package:8.4
+        container_name: lka-package-helper-php
+        image: ghcr.io/letkode/lka-php-cli:8.4
         build:
             context: ./docker/
         environment:

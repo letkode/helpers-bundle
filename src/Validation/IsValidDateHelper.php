@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\Validation;
 
-use DateTime;
 use Letkode\HelpersBundle\Contract\ValidatorHelperInterface;
 
 /**
@@ -27,7 +26,7 @@ final readonly class IsValidDateHelper implements ValidatorHelperInterface
             return false;
         }
 
-        $dateTime = DateTime::createFromFormat($this->format, $value);
+        $dateTime = \DateTime::createFromFormat($this->format, $value);
 
         return $dateTime && $dateTime->format($this->format) === $value;
     }

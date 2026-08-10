@@ -4,9 +4,6 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\Conversion;
 
-use DateInterval;
-use DateTime;
-use DateTimeInterface;
 use Letkode\HelpersBundle\Contract\ConverterHelperInterface;
 
 /**
@@ -20,13 +17,13 @@ final readonly class AgoShortDateHelper implements ConverterHelperInterface
     }
 
     /**
-     * @param string|DateTimeInterface $value      The date to compare
-     * @param array<string, mixed>     $parameters unused
+     * @param string|\DateTimeInterface $value      The date to compare
+     * @param array<string, mixed>      $parameters unused
      */
     public function handle(mixed $value, array $parameters = []): string
     {
-        $now = new DateTime('now');
-        $datetime = $value instanceof DateTimeInterface ? $value : new DateTime((string) $value);
+        $now = new \DateTime('now');
+        $datetime = $value instanceof \DateTimeInterface ? $value : new \DateTime((string) $value);
         $interval = $datetime->diff($now);
 
         $diffText = $this->humanize($interval, $this->includeTime);
@@ -37,7 +34,7 @@ final readonly class AgoShortDateHelper implements ConverterHelperInterface
     /**
      * @return array<string, string>
      */
-    private function humanize(DateInterval $interval, bool $time): array
+    private function humanize(\DateInterval $interval, bool $time): array
     {
         $y = abs($interval->y);
         $m = abs($interval->m);

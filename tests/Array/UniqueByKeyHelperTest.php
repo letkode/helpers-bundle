@@ -6,7 +6,6 @@ namespace Letkode\HelpersBundle\Tests\Array;
 
 use Letkode\HelpersBundle\Array\UniqueByKeyHelper;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 final class UniqueByKeyHelperTest extends TestCase
 {
@@ -28,11 +27,11 @@ final class UniqueByKeyHelperTest extends TestCase
     public function testDeduplicatesObjects(): void
     {
         $helper = new UniqueByKeyHelper('id');
-        $a = new stdClass();
+        $a = new \stdClass();
         $a->id = 1;
-        $b = new stdClass();
+        $b = new \stdClass();
         $b->id = 2;
-        $c = new stdClass();
+        $c = new \stdClass();
         $c->id = 1;
         $result = $helper->handle([$a, $b, $c]);
         self::assertCount(2, $result);

@@ -6,7 +6,6 @@ namespace Letkode\HelpersBundle\Tests\Array;
 
 use Letkode\HelpersBundle\Array\DiffByKeyHelper;
 use PHPUnit\Framework\TestCase;
-use stdClass;
 
 final class DiffByKeyHelperTest extends TestCase
 {
@@ -44,16 +43,16 @@ final class DiffByKeyHelperTest extends TestCase
     public function testWorksWithObjects(): void
     {
         $helper = new DiffByKeyHelper('id');
-        $a = new stdClass();
+        $a = new \stdClass();
         $a->id = 1;
-        $b = new stdClass();
+        $b = new \stdClass();
         $b->id = 2;
-        $x = new stdClass();
+        $x = new \stdClass();
         $x->id = 1;
         $result = $helper->handle([$a, $b], ['against' => [$x]]);
         self::assertCount(1, $result);
         $item = $result[0];
-        self::assertInstanceOf(stdClass::class, $item);
+        self::assertInstanceOf(\stdClass::class, $item);
         self::assertSame(2, $item->id);
     }
 

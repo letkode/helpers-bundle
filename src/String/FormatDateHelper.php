@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Letkode\HelpersBundle\String;
 
-use DateTime;
 use Letkode\HelpersBundle\Contract\StringHelperInterface;
 
 /**
@@ -29,7 +28,7 @@ final readonly class FormatDateHelper implements StringHelperInterface
         ];
 
         foreach ($formatsCheck as $formatCheck) {
-            $d = DateTime::createFromFormat($formatCheck, $string);
+            $d = \DateTime::createFromFormat($formatCheck, $string);
             if ($d && $d->format($formatCheck) === $string) {
                 return $d->format($this->targetFormat);
             }
